@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube WAV Downloader</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Raleway', sans-serif; }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(0,0,0,0.6);
+      padding: 50px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      max-width: 450px;
+      width: 100%;
+      animation: fadeIn 1.5s ease;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    button {
+      background: #ff6b6b;
+      border: none;
+      padding: 15px 25px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+    p {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #ddd;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎵 YouTube WAV Downloader</h1>
+    <form id="downloadForm" action="/download" method="POST">
+      <input type="text" name="url" placeholder="Enter YouTube URL" required>
+      <button type="submit">Download WAV</button>
+    </form>
+    <p>Only YouTube URLs allowed. Files are deleted after download.</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('downloadForm');
+    form.addEventListener('submit', (e) => {
+      const url = form.url.value.trim();
+      if(!url.includes('youtube.com') && !url.includes('youtu.be')) {
+        e.preventDefault();
+        alert('Please enter a valid YouTube URL.');
+      }
+    });
+  </script>
+</body>
+</html>
